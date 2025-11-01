@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - DOM</title>
+    <style>
+        body {
+            background-color: darkslategrey;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <h1>Iniciando estudos DOM</h1>
+    <p>Aqui vai o resultado:</p>
+
+    <p>Aprendendo a usar <strong>DOM</strong> em JavaScript.</p>
+    <div id="Imsg" name="Nmsg">Clique</div>
+
+    <hr>
+
+    <script>
+
+        /* Árvore DOM (Document Object Model):
+        window
+            location (Diz a localização do site, como sua URL)   
+            history (Guarda as navegações do site)
+            document (Representa o documento atual)
+                html (a parte html do site)
+                    head
+                        meta, title, etc - A partir da daqui, isto representa o que está presente neste documento
+                    body
+                        h1, p, p, div, [..] - A partir da daqui, isto representa o que está presente neste documento
+                [..]
+            [..]
+        */
+
+        document.write('Olá, Mundo')
+        document.write('<br> <br>' + document.charset)
+        document.write('<br><br>' + window.navigator.appName)
+        document.write('<br> <br>'  + location.href)
+
+        // Veremos agora algumas formas de selecionar os elementos em uma árvore DOM:
+
+
+        // Por marca (tag): getElementsByTagName() - Com isso podemos pegar vários elementos com a mesma tag
+
+        let p1 = document.getElementsByTagName('p')[0] //Aqui selecionamos o primeiro parágrafo que aparece no documento.
+        p1.style.background = 'darkslategrey'
+        var p2 = document.getElementsByTagName('p')[1] //Aqui selecionamos o segundo parágrafo que aparece no documento.
+        document.write('<hr>' + p1.innerText) 
+        document.write('<br> <br>' + p2.innerHTML)
+
+        let body = document.body
+        body.style.background = 'cadetblue'
+
+
+       // Por ID: getElementByID()
+       var id = document.getElementById('Imsg')
+       id.style.background = 'darkblue'
+
+       // Por Nome: getElementsByName() - Com isso podemos pegar vários elementos com o mesmo nome
+       let Name = document.getElementsByName('Nmsg')[0]
+       Name.innerText = 'Clique em mim!'
+
+      // Por Class: getElementsByClassName() - Com isso podemos pegar vários elementos com o mesma classe
+
+      // E por Seletor CSS: querySelector(); querySelectorAll()
+      var msgquery = document.querySelector('div#Imsg')
+      msgquery.style.color = 'orange'
+    </script>
+</body>
+</html>

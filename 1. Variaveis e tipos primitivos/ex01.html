@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu primeiro progama...</title>
+    <style>
+        body {
+            background-color: rgb(118, 174, 218);
+            color: white;
+            font: 400 1em Arial;
+        }
+
+        h1 {
+            background-color: rgb(125, 204, 204);
+            padding: 10px;
+            border-radius: 10px;
+            color: rgb(233, 233, 10);
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+    <p>Eu me livrei da maldição do "Hello, World!"</p>
+    
+    <script>
+        window.alert('Minha primeira mensagem') /* Manda um alerta à janela do navegador */
+        confirm('Está gostando de JavaScript?') /* Manda um texto acompanhado de um "ok" e "cancel" na tela de seu navegador */
+        window.prompt('qual é seu nome?') /* Manda um texto acompanhado de um input na tela de seu navegador */
+        
+        /* O window pode ser oculto, deixando no final apenas: alert('..') ; prompt('..')
+        */
+
+        /* No JavaScript, let, var e const são usadas para declarar variáveis, mas cada uma possui comportamentos e restrições diferentes: 
+        
+        var: escopo de função, permite redeclaração e sofre hoisting.
+        
+        let: escopo de bloco, não permite redeclaração no mesmo escopo.
+
+        const: escopo de bloco, valor imutável (mas conteúdo modificável para objetos e arrays).
+        */
+
+        var a = 1 // Nos casos dos operadores de atributo, dizemos que esse "=" indica "recebe determinado valor", e não igualdade ou equivalência
+        let b = 2
+        const c = 3
+        let d = a + b + c
+
+        alert("Veja a soma das três variaveis: " +d)
+        // Essas eram atribuições simples, mas há outro tipo chamado de auto-atribuições:
+
+        var e = 3
+        e = e + 4 // Também poderiamos simplificar, ficando assim e += 4
+        alert(e)
+
+        e -= 5 // No caso dos "x += 1" e "x -= 1", podemos simplificar mais ainda, ficando apenas e++ ; e--
+        alert(e)
+
+        e = e * 4
+        alert(e)
+
+        e /= 2
+        alert(e)
+
+        e = e ** 2
+        alert(e)
+
+        e = e % 5
+        alert(e)
+    </script>
+</body>
+</html>

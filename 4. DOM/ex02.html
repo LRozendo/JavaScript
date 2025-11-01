@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 2 - Eventos DOM</title>
+    <style>
+        #area1, #area2 {
+            font: normal 2em Arial;
+
+            background-color: rgb(175, 18, 49);
+            color: white;
+            
+            width: 200px;
+            height: 200px;
+            
+            line-height: 200px;
+            text-align: center;
+            
+
+            border: 5px solid black;
+            border-radius: 50%;
+        }
+
+        /* Os eventos DOM se refere aos eventos que podem acontecer com um determinado elemento, em que nesse caso será a '<div id="area">' */
+
+        /* Em algumas determinadas tags, pricipalmente a <div>, os eventos mais comuns são os de mouse. Por exemplo:
+
+            mouseenter - Dispara-se quando o mouse entra no elemento.
+
+            mousemove - Dispara-se quando o mouse se move dentro de um elemento.
+
+            mousedown - Dispara-se quando o mouse é pressionado dentro do elemento.
+
+            mouseup - Dispara-se quando um mouse que está pressionado dentro de um elemento é soltado.
+
+            click - Dispara-se quando o mouse dá um click no elemento.
+
+            mouseout - Dispara-se quando o mouse saí de dentro do elemento.
+
+            [..]
+        */
+    </style>
+</head>
+<body>
+    <div id="area1" onclick="clicou()" onmouseenter="entrou()" onmouseout="saiu()">
+        Interaja...
+    </div>
+
+    <div id="area2">
+        Interaja...
+    </div>
+    <script>
+        /* Para se entender mais sobre os eventos é preciso saber pelo menos o básico das funções ou funcionalidades que são um conjunto de código/linhas que vão ser executadas quando um evento ocorrer. Normalmente elas seguem a estrutura:
+
+        function nome(parametro){
+            código
+        }
+
+        */
+        
+       //Um evento pode ser configurado tanto na parte HTML como na JS, veja um exemplo da HTML:
+       
+       var area1 = document.getElementById('area1')
+       let area2 = document.getElementById('area2')
+
+        function clicou() {
+        area1.style.background = 'darkblue'
+        area1.innerText = 'Clicou!'
+        }
+
+        function entrou() {
+            area1.innerText = 'Entrou!'
+        }
+
+        function saiu() {
+            area1.innerText = 'Saiu!'
+            area1.style.background = 'rgb(175, 18, 49)'
+        }
+
+       //Agora veja no própio JS:
+       area2.addEventListener('click', clicar)
+       area2.addEventListener('mouseenter', entrar)
+       area2.addEventListener('mouseout', sair)
+
+       function clicar() {
+            area2.style.background = 'darkblue'
+            area2.innerText = 'Clicou!'
+        }
+
+        function entrar() {
+            area2.innerText = 'Entrou!'
+        }
+
+        function sair() {
+            area2.innerText = 'Saiu!'
+            area2.style.background = 'rgb(175, 18, 49)'
+        }
+    </script>
+</body>
+</html>

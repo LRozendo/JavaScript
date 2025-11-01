@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excercício 3 - Somando Números</title>
+    <style>
+        #inumb1::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+        }
+
+        #inumb2::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+        }
+
+        body {
+            font-size: 1.3em;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        input {
+            width: 100px;
+            font-size: 1.3em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Somando Valores</h1>
+    <input type="number" name="numb2" id="inumb1">
+    +
+    <input type="number" name="numb2" id="inumb2">
+
+    <input type="button" value="Somar" onclick="somar()">
+
+    <div id="Resultado">
+    </div>
+    <script>
+        
+        function somar() {
+            var a = document.getElementById('inumb1')
+            let b = document.getElementById('inumb2')
+    
+            var c = Number(a.value) + Number(b.value)
+            let Resultado = document.getElementById('Resultado')
+
+            Resultado.innerText = `${a.value} + ${b.value} = ${c}`
+        }
+    </script>
+</body>
+</html>

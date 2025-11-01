@@ -1,0 +1,41 @@
+@charset "UTF-8";
+
+body {
+    background-color: rgb(70, 142, 236);
+    color: white;
+    
+    text-align: center;
+    font: 15pt Arial;
+
+    transition: all 2s;
+}
+
+section {
+    width: 500px;
+
+    padding: 15px;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.23);
+
+    background-color: white;
+    color: black;
+    
+    text-align: start;
+
+    transition: all 2s;
+}
+
+#txtano {
+    width: 25%;
+    height: 16px;
+
+    font-size: 15px;
+}
+
+footer {
+    color: white;
+    
+    text-align: center;
+    font-style: italic;
+}

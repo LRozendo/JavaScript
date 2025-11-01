@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Operadores</title>
+</head>
+<body>
+    
+    <script>
+        /* Até aqui observamos 2 tipos de operadores, os de atribuição, vistos juntos às variaveis na Aula04, e os aritméticos, vistos no primeiro exercício desta Aula, mas ainda há outros 3 que tamém devem ser vistos.
+        
+        Operadores relacionais:
+        > (maior)
+        < (menor)
+        >=(maior ou igual. Normalmente ele é representado por ">" e "=" juntos, mas como a fonte "JetBrains Mono" tem a opção "fontLigatures" ela acaba ficando desse jeito.)
+        <=(menor ou igual. Normalmente ele é representado por "<" e "=" juntos, mas como a fonte "JetBrains Mono" tem a opção "fontLigatures" ela acaba ficando desse jeito.)
+        == (igual. Normalmente ele é representado por "=" e "=" juntos, mas como a fonte "JetBrains Mono" tem a opção "fontLigatures" ela acaba ficando desse jeito.)
+        != (diferente. Normalmente ele é representado por "!" e "=" juntos, mas como a fonte "JetBrains Mono" tem a opção "fontLigatures" ela acaba ficando desse jeito.)
+        
+        Os valores dados por um operador relacional é sempre booleano (true, false).
+        */
+
+        let a = 5 > 2
+        
+        var b = 7 < 4
+
+        let c = 8 >= 8
+
+        var d = 9 <= 7
+
+        let e = 5 == 5
+
+        var f = 4 != 4
+
+        document.write(`Veja agora os valores das relações proclamadas: <br> ${a} <br> ${b} <br> ${c} <br> ${d} <br> ${e} <br> ${f}`) 
+        /* Operadores Relacionais de identidade ou igualdade restrita:
+        == (grandezeas equivalentes)
+        === (Identico)
+        */
+
+        let g = 5 == "5"
+
+        var h = 5 === "5"
+
+        let i = "5" == 5
+
+        var j = "5" === 5
+
+        document.write(`<hr> Já estes são os valores das identidades proclamadas: <br> ${g} <br> ${h} <br> ${i} <br> ${j}`)
+
+        /* Operadores lógicos:
+        ! (negação) - considerado operador unário pois necessita de apenas 1 operando em sua direita.
+
+        !! (dupla negação) - considerado operador unário pois necessita de apenas 1 operando em sua direita.
+
+        && (conjunção) - considerado operador binário pois necessita de apenas 2 operandos.
+
+        || (disjunção) - considerado operador binário pois necessita de apenas 2 operandos.
+
+        Os valores dados por um operador lógico é sempre booleano (true, false).
+        */
+
+        let k = !false 
+        var l = !true // o operador de negação, ao operar com uma expressão, transforma seu valor ao equivalente em booleano e depois inverte seu significado. Neste caso, como o valor já é booleano, ele inverte seu significado. Aqui está uma lista de valores:
+
+        /* console.log(!true);   // false
+        console.log(!false);  // true
+
+        console.log(!1);      // false  (1 é truthy, então !1 vira false)
+        console.log(!0);      // true   (0 é falsy, então !0 vira true)
+
+        console.log(!"texto"); // false  (strings não vazias são truthy)
+        console.log(!"");      // true   (string vazia é falsy)
+        console.log(!null);    // true   (null é falsy)
+        console.log(!undefined); // true (undefined é falsy) 
+        
+        No caso do operador dupla negação, é como se o operador de negação fosse aplicado duas vezes, o que faz com que o valor seja transformado em um booleano puro, sem distorções.
+        */
+       
+        let m = true&&true // para que o valor retorne verdadeiro, os dois valores colocados devem ser verdadeiros
+        var n = true&&false
+        let o = false&&true
+        var p = false&&false
+
+        let q = true||true // para que o valor retorne verdadeiro, apenas um valor colocado deve ser verdadeiro
+        var r = true||false
+        let t = false||false
+        var u = false||true
+
+        document.write(`<hr> Aqui estão os valores das operações lógicas: <br> ${k} <br> ${l} <br><br> ${m} <br> ${n} <br> ${o} <br> ${p} <br><br> ${q} <br> ${r} <br> ${t}
+         <br> ${u}`)
+
+         // Também podemos usar os operadores lógicos,relacionais e aritméticos juntos, seguindo determinada ordem de precedência: aritméticos, relacionais e lógicos.:
+         let v = 5 > 8 && 8 % 2 == 0
+
+         var w = 5 <= 8 || 8 / 2 == 2
+
+        document.write(`<hr> Está aqui os valores quando os três podem ser usados: <br> ${v} <br> ${w}`)
+
+        /* Agora temos o último tipo de operador, o operador ternário:
+        Ele junta três operandos atrés do "?" e ":"
+
+         Teste ? true : false (um teste que dependendo do seu valor faz determinada coisa)
+        */
+
+        let média_ruim = 3
+
+        var média_boa = 8
+
+        let x = média_ruim >= 7?'APROVADO':'REPROVADO'
+        var z = média_boa >= 7?'APROVADO':'REPROVADO'
+
+        document.write(`<hr> Aqui está os valores das operações trenárias: <br> ${x} <br> ${z}`)
+
+    
+    </script>
+</body>
+</html>

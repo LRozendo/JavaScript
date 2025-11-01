@@ -1,0 +1,45 @@
+@charset "UTF-8";
+
+body {
+    background-color: rgb(55, 50, 78);
+    color: white;
+    
+    text-align: center;
+    font: 15pt Arial;
+
+    transition: all 2s;
+}
+
+section {
+    width: 500px;
+
+    padding: 15px;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.23);
+
+    background-color: white;
+    color: black;
+    
+    text-align: center;
+
+    transition: all 2s;
+}
+
+#foto {
+    margin: auto;
+    margin-top: 15px;
+    width: 315px;
+    height: 315px;
+    border-radius: 50%;
+
+    background-color: rgb(30, 47, 122);
+    transition: all 2s;
+}
+
+footer {
+    color: white;
+    
+    text-align: center;
+    font-style: italic;
+}

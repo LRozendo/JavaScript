@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 3 - Nacionalidade</title>
+    <style>
+        input {
+            font: normal .8em Arial;
+        }
+    </style>
+</head>
+<body>
+    Place the country in that you born: <input type="text" name="#" id="nal">
+    <input type="button" value="Enviar" onclick="nc()">
+    <div id="res"></div>
+
+    <script>
+        function nc() {
+            let nal = document.getElementById('nal').value
+            let res = document.getElementById('res')
+
+            if (nal == "Brazil") {
+                res.innerHTML = '<p>Você é um brasileiro!</p>'
+                res.innerHTML += '<p>Tenha um otimo dia</p>'
+            } else {
+                res.innerHTML = '<p>You is a foreigner</p>'
+                res.innerHTML += '<p>Have a nice day</p>'
+            }
+        }
+    </script>
+</body>
+</html>

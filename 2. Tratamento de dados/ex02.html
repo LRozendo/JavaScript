@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 2 - Tratamento de dados</title>
+    <style>
+        body {
+            background-color: rgb(118, 174, 218);
+            color: white;
+            font: 400 1em Arial;
+        }
+
+        h1 {
+            background-color: rgb(125, 204, 204);
+            padding: 10px;
+            border-radius: 10px;
+            color: rgb(233, 233, 10);
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+    <p>Eu me livrei da maldição do "Hello, World!"</p>
+    
+    <script>
+        var N1 = prompt('Digite um número:') // O valor de uma prompt sempre vai ser retornado como uma string
+        var N2 = Number.parseFloat(prompt('Digite outro número')) 
+        let N3 = Number(N1) + N2
+        
+        alert('Esta é a soma destes dois números: ' + N3)
+        alert(typeof N3 + ', ' + typeof N2 + ', ' + typeof N1)
+
+        /* Lembre-se de que o "+" pode ser usado tanto como adição (para numbers) tanto quanto concatenação (para strings).
+
+        Ex.: 'a' (string) + 'b' (string) = ab
+              1 (number)  +  2 (number)  = 3
+
+        Maneiras de converter string para number:
+            Number.parseInt(n) - transforma em um número inteiro
+            Number.parseFloat(n) - transforma em um número real
+            Number(n) - Rapaz, ele se vira nos trinta pra transformar em real ou inteiro
+        
+        Maneiras de converter number para string:
+            String(n)
+            n.toString()
+        */
+    </script>
+</body>
+</html>

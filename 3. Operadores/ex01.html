@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Operadores</title>
+</head>
+
+<body>
+    <!-- "O que são operadores?" Bom, os operadores são símbolos especiais que realizam operações sobre valores e variáveis. Eles podem ser usados para fazer cálculos, comparar valores, atribuir variáveis, entre outras funções. Vamos ver alguns exemplos: -->
+    <script>
+        /* Operadores aritméticos - Usados para fazer contas matemáticas:
+
+          5 + 2 = 7 (Os 2 e 5 são chamados de operandos.)
+
+          5 - 2 = 3 (Nesses casos, os operadores aritméticos são operadores binarios pois precisam de dois operandos para funcionarem.)
+
+          5 * 2 = 10
+
+          5 / 2 = 2.5 (Esse operador representa uma divisão REAL.)
+
+          5 % 2 = 1 (Esse operador, %, não representa porcentagem, mas sim o resto de uma divisão INTEIRA.)
+
+          5 ** 2 = 25 (potencia)
+        */
+
+        let a = 5
+        var b = 2
+
+        let c = a + b
+
+        var d = a - b
+
+        let e = a * b
+
+        var f = a / b
+
+        let g = a % b
+
+        var h = a ** b
+
+        document.write(`Esses são os resuldados dos calculos: <br> ${c} <br> ${d} <br> ${e} <br> ${f} <br> ${g} <br> ${h}`)
+
+        /* É de suma importancia lembrar de que, como na matemática, os operadores também tem uma ordem de precedência:
+        
+        - Essa é a ordem decrescente -
+
+            () 
+
+            **
+
+            / * % - Os que estão na mesma linha apenas indica que tem a mesma ordem de precedência
+            
+            + -
+
+            OBS: se um operador tiver uma mesma ordem de precedência do que o outro, realiaza-se primeiro a conta na ordem da esquerda para a direita.
+        */
+
+        let i = 5 + 3
+
+        var j = i % 5
+
+        let k = 5 * j ** 2
+
+        var l = 10 - i / 2
+
+        let m = 6 * 2 / l
+
+        var n = j % m + 4 / m
+
+        document.write(`<hr> Veja agora alguns exemplos de precedência: <br> ${i} <br> ${j} <br> ${k} <br> ${l} <br> ${m} <br> ${n}`)
+    </script>
+</body>
+
+</html>
