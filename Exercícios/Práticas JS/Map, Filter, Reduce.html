@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brincar2</title>
+
+    <style>
+        input {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <p>Link para os <a href="Exercícios.html">Exercícios</a>.</p>
+    <hr>
+    <h1>Bloco I - Arrays e Índices</h1>
+    <p>
+        <input type="button" value="Exercício 1º" onclick="one()">
+        <input type="button" value="Exercício 2º" onclick="two()">
+        <input type="button" value="Exercício 3º" onclick="three()">
+    </p>
+
+    <h1>Bloco II - laços e Iteração</h1>
+    <p>
+        <input type="button" value="Exercício 4º" onclick="four()">
+        <input type="button" value="Exercício 5º" onclick="five()">
+        <input type="button" value="Exercício 6º" onclick="six()">
+    </p>
+
+    <h1>Bloco III - Funções (Lógica e Organização)</h1>
+    <p>
+        <input type="button" value="Exercício 7º" onclick="seven()">
+        <input type="button" value="Exercício 8º" onclick="eight()">
+        <input type="button" value="Exercício 9º" onclick="nine()">
+    </p>
+
+    <h1>Bloco IV - map()</h1>
+    <p>
+        <input type="button" value="Exercício 10º" onclick="ten()">
+        <input type="button" value="Exercício 11º" onclick="eleven()">
+        <input type="button" value="Exercício 12º" onclick="twelve()">
+    </p>
+
+    <h1>Bloco V - filter()</h1>
+    <p>
+        <input type="button" value="Exercício 13º" onclick="thirteen()">
+        <input type="button" value="Exercício 14º" onclick="fourteen()">
+        <input type="button" value="Exercício 15º" onclick="fifteen()">
+    </p>
+
+    <h1>Bloco VI - reduce()</h1>
+    <p>
+        <input type="button" value="Exercício 16º" onclick="sixteen()">
+        <input type="button" value="Exercício 17º" onclick="seventeen()">
+        <input type="button" value="Exercício 18º" onclick="eighteen()">
+    </p>
+    
+    <h1>Bloco VII - cominação</h1>
+    <p>
+        <input type="button" value="Exercício 19º" onclick="nineteen()">
+        <input type="button" value="Exercício 20º" onclick="twenty()">
+    </p>
+
+
+    <script>
+        /* BLOCO 1 — Arrays e Índices (Fundamentos)
+        1. Acesso e modificação
+        Crie um array com 5 números e: Exiba o primeiro e o último elemento; Altere o terceiro elemento para 99; Exiba o array final.
+        
+        2. Array vazio e índices
+        Crie um array vazio e: Atribua o valor 10 ao índice 2; Exiba o array; Explique mentalmente por que os índices 0 e 1 ficam como undefined.
+        
+        3. Length na prática
+        Dado o array: "let valores = [3, 7, 1, 9]", use length para acessar o último elemento sem usar índice fixo.
+        */
+        
+        //1º
+        const one = () => {
+            let a = [2,7,74,150,66]
+            alert(a)
+            alert(`Primeiro elemento: ${a[0]}; último elemento: ${a[(a.length)-1]}.`)
+            a[2] = 99
+            alert(`Este é o array modificado: ${a}.`)
+        }
+        //2º
+        const two = () => {
+            let a = []
+            alert(a)
+            a[2] = 10
+            alert(a)
+            alert("Os índices 0 e 1 ficam como undefined pois não tem nenhum valor atribuído a eles. ")
+        }
+
+        //3º
+        const three = () => {
+            let a = [3, 7, 1, 9]
+            alert(a)
+            alert(`Seu último elemento é ${a[(a.length)-1]}.`)
+        }
+
+        /* BLOCO 2 — Laços e Iteração
+        4. Soma manual
+        Sem usar reduce: Crie uma função que receba um array; Some todos os valores usando "for"; Retorne o resultado
+
+        5. Contagem condicional
+
+        Sem usar filter: Crie uma função que: Receba um array de números; Conte quantos são maiores que 10; Retorne essa quantidade
+
+        6. for, for…in ou for…of?
+
+        Dado o array: "let nomes = ["Ana", "Lucas", "João"]"; Percorra exibindo índice + valor; Escolha conscientemente o tipo de for mais adequado.
+        */
+
+        //4º
+        const four = () => {
+            let sum = 0
+            let aStr = prompt("Insira uma lista de números. Ex: 1,2,4,7...")
+            if (!aStr) {
+                alert("Entrada inválida")
+                return
+            }
+
+            let a = aStr.split(",")
+
+            for (const element of a)  {
+                sum += Number(element)
+            }
+
+            alert(`A soma de todos os elemetos desse array é: ${sum}`)
+        }
+
+        //5º
+        const five = () => {
+            let bigT10 = 0
+            let aStr = prompt("Insira uma lista de números. Ex: 1,2,4,7...")
+            if (!aStr) {
+                alert("Entrada inválida")
+                return
+            }
+
+            let a = aStr.split(",")
+            for (let index = 0; index < a.length; index++) {
+                let e = a[index]
+                if (e > 10) {
+                    bigT10++
+                }
+            }
+
+            alert(`${bigT10} são maiores que 10.`)
+        }
+
+        //6º
+        const six = () => {
+            alert("Índices e Valores do array: nomes = ['Ana', 'Lucas', 'João']")
+            let nomes = ["Ana", "Lucas", "João"]
+            for (const i in nomes) {
+                let e = nomes[i]
+                alert(`Índice: ${i}, Valor: ${e}`)
+                
+            }
+        }
+
+        /* BLOCO 3 — Funções (Lógica e Organização)
+        7. Par ou ímpar (retorno correto)
+        Crie uma função que receba um número e retorne "par" ou "ímpar". 
+        Regra: Não use console.log dentro da função, foque apenas no return.
+
+        8. Parâmetro padrão
+        Crie uma função "saudacao(nome)" que utilize "Visitante" como valor padrão para o parâmetro. 
+        A função deve retornar a frase: "Olá, <nome>!".
+
+        9. Função como argumento (Callback)
+        Crie uma função "executarOperacao(a, b, operacao)" que receba dois números e uma 
+        função de callback (ex: soma, subtrai). A função deve retornar o resultado da 
+        operação aplicada aos dois números.
+        */
+
+        //7º
+        const seven = () => {
+            let nStr = prompt("Insira um número para saber se ele é par ou ímpar.")
+            if (!nStr) {alert("Nenhuma entrada fornecida."); return}
+            let n = Number(nStr)
+            if (isNaN(n)) {alert("Insira um número."); return}
+            
+            if (n % 2 != 0) {alert("Seu número é impar."); return} // Vou considerar que o "alert" seja o return. Apenas para mostrar o valor
+            alert("Seu número é par.") 
+            return
+        }
+
+        //8º
+        const eight = () => {
+            let nome = prompt("insira um nome.")
+            if (!nome.trim() || nome == null) {nome = undefined}
+            let saudacao = (nome = "Visitante") => {
+                alert(`Olá ${nome}!`)
+            }
+            saudacao(nome)
+        }
+
+        //9º
+        const nine = () => {
+            let aStr = prompt("Escolha um número.")
+            let bStr = prompt("Escolha outro.")
+            let choiseCall = prompt("Por último, escolha uma operação, entre soma e subtração, para relizar com os números.")
+
+            let a = Number(aStr)
+            let b = Number(bStr)
+
+            let sum = (a,b) => { return a + b }
+            let sub = (a,b) => { return a - b }
+
+            let executarOperacao = (a,b, operacao) => {
+                if (choiseCall.trim().toLowerCase() == "soma") {
+                    return sum(a,b)
+                }
+
+                if (choiseCall.trim().toLowerCase() == "subtração") {
+                    return sub(a,b)
+                }
+            }
+
+            alert(`O resultado da sua opreração é ${executarOperacao(a, b, choiseCall)}.`)
+        }
+
+
+        /* BLOCO 4 — map() (Transformação)
+        10. Transformação direta
+        Dado um array de números, use map para criar um novo array com o triplo de cada valor.
+
+        11. Strings formatadas
+        Dado o array "let nomes = ['lucas', 'ana', 'joão']", use map para retornar um novo 
+        array com todos os nomes em letras maiúsculas (UPPERCASE).
+
+        12. Booleanos
+        Dado um array de idades, use map para retornar um novo array contendo "true" 
+        para idades maiores ou iguais a 18 e "false" caso contrário.
+        */
+
+        const ten = () => {
+            let aStr = prompt("Insira uma lista de números. Ex: 1,2,4,7...")
+            if (!aStr) {
+                alert("Entrada inválida")
+                return
+            }
+
+            let a = aStr.split(",")
+
+            let a3 = a.map(e => Number(e)*3)
+
+            alert(`O array contendo o triplo de cada elemento seria: ${a3}`)
+        }
+
+        const eleven = () => {
+            let nomes = ["Ana", "Lucas", "João"] 
+            alert(`Dado o array "let nomes = ['lucas', 'ana', 'joão']", O array com letras maiúsculas seria: [${nomes.map(e => `'${e.toUpperCase()}'`)}]`)
+        }
+
+        const twelve = () => {
+            let aStr = prompt("Insira uma lista de idades em anos. Ex: 12,7,28,31...")
+            if (!aStr) {
+                alert("Entrada inválida")
+                return
+            }
+
+            let a = aStr.split(",")
+
+            let aTF = a.map(
+                e => {if (Number(e) >= 18) { return "true"} else { return "false"} }
+            )
+
+            alert(`Agora, receba um array contendo "true" para idades maiores ou iguais a 18 e "false" caso contrário: ${aTF}`)
+        }
+
+
+        /* BLOCO 5 — filter() (Seleção)
+                13. Filtragem simples
+                A partir de um array de números, crie um novo array contendo apenas os números 
+                que sejam pares E maiores que 5.
+
+                14. Strings por tamanho
+                Dado um array de palavras, use filter para retornar apenas as que tenham 
+                mais de 4 letras.
+
+                15. Objetos
+                Dado o array de objetos "produtos" (nome e preco), filtre apenas os produtos 
+                com preço maior que 50.
+        */
+
+        const thirteen = () => {
+            let aStr = prompt("Insira uma lista de números. Ex: 1,2,4,7...")
+            if (!aStr) {
+                alert("Entrada inválida")
+                return
+            }
+
+            let a = aStr.split(",").map(e => Number(e))
+
+            let aF = a.filter(e => e % 2 == 0 && e > 5)
+
+            alert(`Os números que são pares e maiores que 5 são: ${aF}`)
+        }
+
+        const fourteen = () => {
+            let aStr = prompt("Insira uma lista de palavras. Ex: cachorro, fruta, concreto...")
+            if (!aStr) {
+                alert("Entrada inválida")
+                return
+            }
+
+            let a = aStr.toLowerCase().split(", ")
+
+            let aF = a.filter(e => e.length > 4)
+
+            alert(`As palavras que têm mais de 4 letras são: ${aF}`)
+        }
+
+        let fifteen = () => {
+            const produtos = [
+                {
+                    nome: 'Cafeteira Expresso Pro',
+                    preco: 450.00
+                },
+                {
+                    nome: 'Cadeira Gamer Ergonômica',
+                    preco: 1290.99
+                },
+                {
+                    nome: 'Mouse Multilaser',
+                    preco: 10.92
+                },
+                {
+                    nome: 'Smartwatch Series 9',
+                    preco: 2800.00
+                },
+                {
+                    nome: 'Luminária de Mesa LED',
+                    preco: 50.00
+                }
+            ]
+
+            alert(`Dado está lista de produtos expressada no console`)
+            console.log(produtos)
+            
+            let aF = produtos.filter(o => o.preco > 50).map(e => e.nome)
+
+            alert(`Os produtos que valem mais do que 50 são: ${aF}`)
+        }
+        
+
+
+        /* BLOCO 6 — reduce() (Redução/Agregação)
+                16. Soma total
+                Use reduce para calcular a soma total de todos os números de um array.
+
+                17. Maior valor
+                Use reduce para percorrer um array de números e retornar apenas o maior valor encontrado.
+
+                18. Contagem
+                Dado um array de palavras, use reduce para retornar o total acumulado de letras 
+                de todas as palavras somadas.
+        */
+
+        const sixteen = () => {
+            let aStr = prompt("Insira uma lista de números. Ex: 1,2,4,7...")
+            if (!aStr) {
+                alert("Entrada inválida")
+                return
+            }
+
+            let a = aStr.split(",").map(e => Number(e))
+
+            let sum = a.reduce((acum, e) => acum + e, 0)
+
+            alert(`A soma de todos os elemetos desse array é: ${sum}`)
+        }
+
+        const seventeen = () => {
+            let aStr = prompt("Insira uma lista de números. Ex: 1,2,4,7...")
+            if (!aStr) {
+                alert("Entrada inválida")
+                return
+            }
+
+            let a = aStr.split(",").map(e => Number(e))
+
+            let bigN = a.reduce(
+                (acum, e) => {
+                    if (acum < e) {return e} else {return acum}
+                },a[0]
+            )
+            
+            alert(`O maior valor do array é: ${bigN}`)
+        }
+
+        const eighteen = () => {
+            let aStr = prompt("Insira uma lista de palavras. Ex: cachorro, fruta, concreto...")
+            if (!aStr) {
+                alert("Entrada inválida")
+                return
+            }
+
+            let a = aStr.toLowerCase().split(", ")
+
+            let letters = a.reduce(
+                (acum, e) => acum + e.length,0
+            )
+
+            alert(`O número total de letras é: ${letters}`)
+        } 
+
+
+        /* BLOCO 7 — Combinação (Desafio)
+                19. Pipeline completo (Encadeamento)
+                Dado um array de números, crie um pipeline que:
+                1. Filtre apenas os pares; 
+                2. Eleve cada um ao quadrado (map); 
+                3. Calcule a soma final de tudo (reduce).
+
+                20. Desafio final (Lógica de Objeto)
+                Crie uma função que receba um array de números e retorne um objeto estruturado: 
+                { pares: [os pares], impares: [os ímpares], soma: total_da_soma }
+        */
+
+        const nineteen = () => {
+            let aStr = prompt("Insira uma lista de números. Ex: 1,2,4,7...")
+            if (!aStr) {
+                alert("Entrada inválida")
+                return
+            }
+
+            let a = aStr.split(",").map(e => Number(e))
+
+            let aC = a.filter
+            (e => e % 2 == 0).map
+            (e => e*e).reduce
+            ((acum, e) => acum + e,0)
+
+            alert(`Após todas estas operações: 
+                1. Filtre apenas os pares; 
+                2. Eleve cada um ao quadrado (map); 
+                3. Calcule a soma final de tudo (reduce).
+                
+                O resultado final será: ${aC}`)
+        }
+
+        const twenty = () => {
+            let aStr = prompt("Insira uma lista de números. Ex: 1,2,4,7...")
+            if (!aStr) {
+                alert("Entrada inválida")
+                return
+            }
+
+            let a = aStr.split(",").map(e => Number(e))
+
+            let aP = a.filter(e => e % 2 == 0)
+            let aI = a.filter(e => e % 2 != 0)
+            let sum = a.reduce((acum, e) => acum + e,0)
+
+            let o = {
+                pares: aP,
+                impares: aI,
+                soma: sum
+            }
+
+            console.log(o)
+        }
+    </script>
+</body>
+</html>

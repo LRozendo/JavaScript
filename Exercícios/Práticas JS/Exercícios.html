@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios</title>
+
+    <style>
+        input {
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <p>Link para os exercícios de <a href="Map, Filter, Reduce.html">Map, Filter e Reduce</a>.</p>
+    <hr>
+    <h1>Exercícios</h1>
+    
+    <main>
+        <input type="button" value="Exercício 1º" onclick="helloAlert()">
+
+        <input type="button" value="Exercício 2º" onclick="inforNumber()">
+
+        <input type="button" value="Exercício 3º" onclick="sumTwoN()">
+
+        <input type="button" value="Exercício 4º" onclick="meanFourNotes()">
+
+        <input type="button" value="Exercício 5º" onclick="metersToCentimeter()">
+
+        <input type="button" value="Exercício 6º" onclick="aOfCircle()">
+
+        <input type="button" value="Exercício 7º" onclick="aOfSquare()">
+
+        <input type="button" value="Exercício 8º" onclick="currencyConv()">
+
+        <input type="button" value="Exercício 9º" onclick="paintingWall()">
+
+        <input type="button" value="Exercício 10º" onclick="discountPrice()">
+
+        <input type="button" value="Exercício 11º" onclick="salaryInc()">
+
+        <input type="button" value="Exercício 12º" onclick="rentalCar()">
+
+        <input type="button" value="Exercício 13º" onclick="evenOddPositiveNegative()">
+
+        <input type="button" value="Exercício 14º" onclick="abcValues()">
+
+        <input type="button" value="Exercício 15º" onclick="abcValues2()">
+
+        <input type="button" value="Exercício 16º" onclick="leapYear()">
+
+        <input type="button" value="Exercício 17º" onclick="carSales()">
+
+        <input type="button" value="Exercício 18º" onclick="">
+
+        <input type="button" value="Exercício 19º" onclick="">
+
+        <input type="button" value="Exercício 20º" onclick="">
+
+        <input type="button" value="Exercício 21º" onclick="">
+
+        <input type="button" value="Exercício 22º" onclick="">
+
+        <input type="button" value="Exercício 23º" onclick="">
+
+        <input type="button" value="Exercício 24º" onclick="">
+
+        <input type="button" value="Exercício 25º" onclick="">
+
+        <input type="button" value="Exercício 26°" onclick="cineReserve()">
+    </main>
+
+    <script>
+        /*   1. Faça um programa que mostre a mensagem "Alo mundo" na tela.
+
+        2. Faça um programa que peça um número e então mostre a mensagem "O número informado foi $$número]".
+
+        3. Faça um programa que peça dois números e imprima a soma.
+
+        4. Faça um programa que peça as 4 notas bimestrais e mostre a média.
+
+        5. Faça um programa que converta metros para centímetros.
+
+        6. Faça um programa que peça o raio de um círculo, calcule e mostre sua área.
+
+        7. Faça um programa que calcule a área de um quadrado e, em seguida, mostre o dobro desta área para o usuário.  
+
+        8. Faça um algoritmo que leia quanto dinheiro uma pessoa tem na carteira (em R$) e mostre quantos dólares ela pode comprar. Considere US$1,00 = R$3,45.  
+
+        9. Faça um algoritmo que leia a largura e altura de uma parede, calcule e mostre a área a ser pintada e a quantidade de tinta necessária para o serviço, sabendo que cada litro de tinta pinta uma área de 2 metros quadrados.  
+
+        10. Crie um programa que leia o preço de um produto, calcule e mostre o seu PREÇO PROMOCIONAL, com 5% de desconto. 
+
+        11. Faça um algoritmo que leia o salário de um funcionário, calcule e mostre o seu novo salário, com 15% de aumento.
+
+        12. A locadora de carros precisa da sua ajuda para cobrar seus serviços. Escreva um programa que pergunte a quantidade de Km percorridos por um carro alugado e a quantidade de dias pelos quais ele foi alugado. Calcule o preço total a pagar.
+
+        13. Faça um algoritmo para receber um número qualquer e imprimir na tela se o número é par ou ímpar, positivo ou negativo.
+
+        14. Faça um algoritmo que leia os valores de A, B, C e, em seguida, imprima na tela a soma entre A e B e mostre se a soma é menor que C.
+
+        15. Faça um algoritmo que leia dois valores inteiros A e B; se os valores de A e B forem iguais, deverá somar os dois valores, caso contrário, deverá multiplicar A por B. Ao final de qualquer um dos cálculos, deve-se atribuir o resultado a uma variável C.
+
+        16. Faça um algoritmo que leia um determinado ano e mostre se ele é ou não bissexto.
+
+        17. Escreva um algoritmo que leia o número de carros vendidos por um vendedor, o valor total de suas vendas, o salário fixo e o valor que ele recebe por carro vendido.
+
+        18. Desenvolva uma lógica que leia os valores de A, B e C de uma equação do segundo grau e mostre o valor de Delta.
+
+        19. Escreva um programa que leia o ano de nascimento de um rapaz e mostre: Se ele ainda vai se alistar / se é a hora / se já passou o tempo.
+
+        20. Crie um programa que preencha automaticamente um vetor numérico com 7 números gerados aleatoriamente pelo computador e depois mostre os valores gerados na tela.
+
+        21. Faça um programa que leia 7 nomes de pessoas e guarde-os em um vetor. No final, mostre uma listagem com todos os nomes informados, na ordem inversa daquela em que eles foram informados.
+
+        22. Desenvolva um programa que leia 10 números inteiros e guarde-os em um vetor. No final, mostre quais são os números pares que foram digitados e em que posições eles estão armazenados.
+
+        23. Escreva um programa que leia 15 números e guarde-os em um vetor. No final, mostre o vetor inteiro na tela e, em seguida, mostre em que posições foram digitados valores que são múltiplos de 10.
+
+        24. Faça um algoritmo que preencha um vetor de 30 posições com números entre 1 e 15 sorteados pelo computador. Depois disso, peça para o usuário digitar um número (chave) e seu programa deve mostrar em que posições essa chave foi encontrada. Mostre também quantas vezes a chave foi sorteada.
+
+        25. Crie um programa que preencha automaticamente (usando lógica, não apenas atribuindo diretamente) um vetor numérico com 15 posições com os primeiros elementos da sequência de Fibonacci.
+
+        26.Crie um sistema para uma reserva de assentos em um cinema. https://www.youtube.com/shorts/AxOpj_cf0-Q
+        */
+
+        //1º
+        const helloAlert = () => { 
+            alert('Olá, mundo!') }
+
+        //2º
+        const inforNumber = () => {
+            let number = prompt('Insira um número'); alert(`O número informado foi ${number}.`)}
+
+        //3º
+        const sumTwoN = () => {
+        let n1 = prompt('Insira um número'); let n2 = prompt('Insira outro'); alert(`A soma dos dois números inseridos é ${Number(n1) + Number(n2)}`)}
+
+        //4º
+        const meanFourNotes = () => {
+        let question = prompt('Insira 4 notas separadas por espaço (ex: 7 8 9 10)');
+        
+        if (!question) {
+            alert('Nenhuma entrada fornecida.');
+            return;
+        }
+
+        // let numbers = question.split(' ').map(n => Number(n) ).filter(n => !isNaN)
+        let numbers = question.split(' ') // Divide os valores por espaço
+                            .map(n => Number(n)) // Converte para número
+                            .filter(n => !isNaN(n)); // Remove valores inválidos
+
+        if (numbers.length !== 4) {
+            alert('Erro: Você deve inserir exatamente 4 notas.');
+            return;
+        }
+
+        let mean = numbers.reduce((sum, num) => sum + num, 0) / numbers.length;
+        
+        alert(`As notas são: ${numbers.join(', ')}`);
+        alert(`A média das notas é: ${mean.toFixed(2)}`);
+        }
+
+        //5º
+        const metersToCentimeter = () => {
+        let m = prompt('Insira um número em metros (ex: 2m)')
+
+        if (!m) {
+            alert('Você deve colocar um valor')
+            return
+        }
+
+        if (!m.toLowerCase().includes('m')) {
+            alert('Você precisa colocar "m" no final de sua resposta')
+            return
+        }
+
+        let numStr = m.toLowerCase().replace('m', '').trim()
+        let num = Number(numStr)
+
+        if (isNaN(num)) {
+            alert('Valor inválido! Digite um número seguido de "m" (ex: 2m)')
+            return
+        }
+
+        let cm = num * 100
+        alert(`${num} metros equivalem a ${cm} centímetros`)
+        console.log(cm)
+        }   
+
+        //6º
+        const aOfCircle =  () => {
+            let r = prompt('Digite o raio de um circulo em metros ou centímetros para descobrir sua área. (ex: 3cm ou 4m)')
+
+            if (!r) {
+                alert('Você deve colocar um valor')
+                return
+            }
+
+            if (!r.toLowerCase().includes('m') && !r.toLowerCase().includes('cm')) {
+                alert('Você precisa colocar "m" ou "cm" no final de sua resposta')
+                return
+            } else if (r.toLowerCase().includes('cm')) {
+                let rStringCm = r.toLowerCase().replace('cm', '').trim()
+                let rCm = Number(rStringCm)
+                alert(`A área de seu circulo, com pi = 3, é ${3 * (rCm**2)} centímetros ao quadrado`)
+                return
+            } else if (r.toLowerCase().includes('m')) {
+                let rStringM = r.toLowerCase().replace('m', '').trim()
+                let rM = Number(rStringM)
+                alert(`A área de seu circulo, com pi = 3, é ${3 * (rM**2)} metros ao quadrado`)
+                return
+            }
+        }
+
+        //7º
+        const aOfSquare = () => {
+            let e = prompt('Insira a medida da aresta de um quadrado em metros ou centímetros para descobrir sua área. (ex: 3cm ou 4m)')
+
+            if (!e) {
+                alert('Você deve colocar um valor')
+                return
+            }
+
+            if (!e.toLowerCase().includes('m') && !e.toLowerCase().includes('cm')) {
+                alert('Você precisa colocar "m" ou "cm" no final de sua resposta')
+                return
+            } else if (e.toLowerCase().includes('cm')) {
+                let eStringCm = e.toLowerCase().replace('cm', '').trim()
+                let eCm = Number(eStringCm)
+                alert(`O dobro da área de seu quadrado é de ${2 * (eCm**2)} centímetros ao quadrado`)
+                return
+            } else if (e.toLowerCase().includes('m')) {
+                let eStringM = e.toLowerCase().replace('m', '').trim()
+                let eM = Number(eStringM)
+                alert(`O dobro da área de seu quadrado é de ${2 * (eM**2)} metros ao quadrado`)
+                return
+            }
+        }
+
+        //8º
+        const currencyConv = () => {
+            const dollarPrice = 3.45
+
+            let amountWaStr = prompt('Insira quantos R$ (reais brasileiro) você possui na carteira. ex: 2; 100,50')
+
+            if (!amountWaStr) {
+                alert('Digite um valor')
+                return
+            } else if (amountWaStr.toLowerCase().includes(',')) {
+                amountWaStr.replace(',', '.')
+                console.log('Esse é o valor do amountWaStr', amountWaStr)
+                let amountWa = Number(amountWaStr)
+                console.log('Esse é o valor do amountWa com vírgula', amountWa)
+                alert(`Com R$${amountWa} se poderia obter US$${(amountWa / dollarPrice).toFixed(2)}.`)
+            } else {
+                let amountWa = Number(amountWaStr)
+                console.log('Esse é o valor do amountWa sem vírgula', amountWa)
+                alert(`Com R$${amountWa} se poderia obter aproximadamente US$${(amountWa / dollarPrice).toFixed(2)}.`)
+            }
+
+        }
+
+        //9º
+        const paintingWall = () => {
+            let dimensions = prompt('Insira a largura e a altura de uma parede. (Ex: 2m e 6m)')
+
+            if (!dimensions) {
+                alert('Digite um valor')
+            } else if (dimensions.toLowerCase().includes('m')) {
+                let widthStr = dimensions.toLowerCase().trim().split(' ')[0].replace('m', '')
+                let width = Number(widthStr)
+                
+                let heightStr = dimensions.toLowerCase().trim().split(' ')[2].replace('m', '')
+                let height = Number(heightStr)
+
+                let a = width * height
+
+                alert(`A área de sua parede é de ${a} metros quadrados. Portanto, irá precisar de ${Math.ceil(a / 2)} litros de tinta para cobri-la.`)
+            }
+        }
+        
+        //10º
+        const discountPrice = () => {
+            let product = prompt('Insira o preço inteiro de um produto para saber seu preço com 5% de desconto. Ex: 3; 100')
+            let productN = Number(product)
+
+            const discont = 1 - (5/100)
+
+            if (!product || isNaN(productN)) {
+                alert('Entrada inválida. Por favor, insira um número válido.')
+                return
+            }
+
+            alert(`O preço seria de R$${productN * discont} `)
+        }
+
+        //11º
+        const salaryInc = () => {
+            let salaryStr = prompt('Insira seu salário para saber quanto ficaria com um aumento de 15%. Ex: 1500; 5354')
+            if (!salaryStr || isNaN(salaryStr)) {
+                alert('Entrada inválida. Por favor, insira um número válido.')
+                return
+            }
+            let salary = Number(salaryStr)
+
+            const increase = 1 + .15
+
+            alert(`Seu salário seria de R$${(salary * increase).toFixed(2)}`)
+        }
+
+        //12º
+        const rentalCar = () => {
+            let kmDayStr = prompt('insira a quantidade de quilometros rodados e o número de dias nos quais o carro foi alugado. Ex: 50,5km e 5 dias')
+            if (!kmDayStr) {
+                alert('Entrada inválida. Por favor, insira um número válido.')
+                return
+            }
+            let km = 0
+            if (kmDayStr.split(' ')[0].toLowerCase().includes(',')) {
+                km = parseFloat(kmDayStr.split(' ')[0].replace(',', '.'))
+                console.log(km);
+            } else {
+                km = parseFloat(kmDayStr.split(' ')[0])
+                console.log(km);
+            }
+            let kmPrice = .2
+            let days = parseInt(kmDayStr.split(' ')[2])
+            let daysPrice = 50
+
+            if (isNaN(km)) {
+                alert('Entrada inválida. Por favor, insira um número válido de quilômetros exatamente como mostra o exemplo.')
+                return
+            } if (isNaN(days)) {
+                alert('Entrada inválida. Por favor, insira um número válido de dias exatamente como mostra o exemplo.')
+                return
+            }
+
+            let price = (days * daysPrice) + (km * kmPrice)
+
+            alert(`O preço total a ser pago é de R$${(price).toFixed(2)}`)
+        }
+
+        //13º
+        const evenOddPositiveNegative = () => {
+        const input = prompt('Insira um número para descobrir se ele é positivo ou negativo, par ou ímpar:')
+        
+        if (input === null || input.trim() === '' || isNaN(input)) {
+            alert('Entrada inválida. Por favor, insira um número válido.')
+            return
+        }
+
+        const number = parseFloat(input)
+        let description = []
+
+        if (number === 0) {
+            description.push('nulo')
+        } else {
+            description.push(number % 2 === 0 ? 'par' : 'ímpar')
+            description.push(number > 0 ? 'positivo' : 'negativo')
+        }
+
+        alert(`Seu número é ${description.join(' e ')}.`)
+        }
+
+        //14º
+        const abcValues = () => {
+            let abcStr = prompt('Digite três valores A, B e C.')
+
+            if (abcStr === null || !abcStr) {
+            alert('Entrada inválida. Por favor, insira um número válido.')
+            return
+            }
+
+            let abc = abcStr.toLowerCase().trim().split(' ')
+            .map(elem => parseFloat(elem))
+            .filter(elem => !isNaN(elem))
+
+            let a = abc[0]
+            let b = abc[1]
+            let c = abc[2]
+
+            if(abc.length != 3) {
+                alert('Entrada inválida. Por favor, insira exatamente três valores. Ex: 1, 2 e 3')
+                return
+            }
+
+            alert(`A soma de A e B (${a + b}) ${(a + b) > c ? 'é maior' : 'não é maior'} do que C (${c}).`)
+        }
+
+        //15º
+        const abcValues2 = () => {
+            let abStr = prompt('Digite dois valores A e B.')
+            
+            if (abStr === null || !abStr) {
+            alert('Entrada inválida. Por favor, insira um número válido.')
+            return
+            }
+            
+            let ab = abStr.toLowerCase().trim().split(' ')
+            .map(elem => parseInt(elem))
+            .filter(elem => !isNaN(elem))
+            if(ab.length != 2) {
+                alert('Entrada inválida. Por favor, insira exatamente dois valores. Ex: 1 e 2')
+                return
+            }
+
+            let a = ab[0]
+            let b = ab[1]
+            let c = a == b ? a + b : a * b
+
+            alert(`Como os valores de A e B (A: ${a}; B: ${b}) são ${a == b ? 'iguais': 'diferentes'} o valor de C (C: ${c}) será a ${a == b ? 'soma' : 'multiplicação'} de A e B.`)
+        }
+        
+        //16°
+        const leapYear = () => {
+            let yearStr = prompt('Digite um ano aleatório. Ex: 2001; 1996.')
+            let year = parseInt(yearStr.trim())
+            
+            console.log(year, yearStr);
+            
+            if (yearStr === null || !yearStr || !year) {
+            alert('Entrada inválida. Por favor, insira um número válido.')
+            return
+            }
+            
+            if(yearStr.trim().length > 5) {
+                alert('Entrada inválida. Por favor, insira um ano válido com no máximo 4 digitos. Ex: 2000; 96.')
+                return
+            }
+
+            alert(`Seu ano${year % 4 == 0 ? '' : ' não'} é bisexto`)
+        }
+        
+        //17° 
+        const carSales = () => {
+            let carsSoldStr = prompt('Digite o número de carros que um vendedor vendeu. Ex: 10;5;6.')
+
+            let carsSold = parseInt(carsSoldStr)
+            if (!carsSoldStr || isNaN(parseInt(carsSoldStr)) || carsSold < 0) {
+                alert('Entrada inválida. Por favor, insira um número válido positivo.')
+                return
+            }
+            let fixedSalary = 2000
+            let valuePerSale = 200
+
+            let totalSalary = (valuePerSale*carsSold) + fixedSalary
+
+            alert(`O valor recebido pela venda de ${carsSold} ${carsSold == 1 ? 'carro' : 'carros'} foi de ${valuePerSale*carsSold}. Já seu salário total foi de ${totalSalary}`)
+        }
+        
+        //18º
+
+        //26°
+        const seats = [
+                { seatNumb: 1, state: 'disponível', reserved: 'sim' },
+                { seatNumb: 2, state: 'disponível', reserved: 'não' },
+                { seatNumb: 3, state: 'indisponível' },
+                { seatNumb: 4, state: 'disponível', reserved: 'sim' },
+                { seatNumb: 5, state: 'indisponível' },
+                { seatNumb: 6, state: 'disponível', reserved: 'não' },
+                { seatNumb: 7, state: 'indisponível' },
+                { seatNumb: 8, state: 'disponível', reserved: 'sim' },
+                { seatNumb: 9, state: 'disponível', reserved: 'não' },
+                { seatNumb: 10, state: 'indisponível' },
+                { seatNumb: 11, state: 'disponível', reserved: 'sim' },
+                { seatNumb: 12, state: 'indisponível' },
+                { seatNumb: 13, state: 'disponível', reserved: 'não' },
+                { seatNumb: 14, state: 'disponível', reserved: 'sim' },
+                { seatNumb: 15, state: 'indisponível' },
+                { seatNumb: 16, state: 'disponível', reserved: 'sim' },
+                { seatNumb: 17, state: 'disponível', reserved: 'não' },
+                { seatNumb: 18, state: 'indisponível' },
+                { seatNumb: 19, state: 'disponível', reserved: 'sim' },
+                { seatNumb: 20, state: 'indisponível' }
+            ]
+        const cineReserve = () => {
+
+            let avaliableSeats = []
+            let unavailableSeats = []
+            
+            for (const seat of seats) {
+                if (seat.state === 'indisponível') {
+                    unavailableSeats.push(seat)
+                } else { avaliableSeats.push(seat)}
+            }
+
+            console.log(avaliableSeats)
+            console.log(unavailableSeats)
+            
+            let chosenSeatStr = prompt('Digite o número, de 1 a 20, da cadeira que você quer reservar.')
+            let chosenSeatNumb =  Number(chosenSeatStr)
+            let chosenSeat = seats.find(seat => seat.seatNumb === chosenSeatNumb)
+
+            if (!chosenSeat) {
+                alert('Assento inválido');
+            } else if (chosenSeat.state === 'indisponível') {
+                alert('Assento indisponível');
+            } else if (chosenSeat.reserved === 'sim') {
+                alert('Assento já reservado');
+            } else {
+                chosenSeat.reserved = 'sim';
+                alert('Assento reservado com sucesso');
+            }
+        }
+    </script>   
+</body>
+</html>
