@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cadastro</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="SisCad-body">
+    <form id="SisCad-form">
+        <h1 class="SisCad-Title">Sistema de cadastro</h1>
+        <div id="SisCad-input-area">
+            <div class="SisCad-input-card">
+                <label class="SisCad-input-label" for="SisCad-input-name">Nome</label>
+                <input type="text" class="SisCad-input" name="name" required>
+            </div>
+
+            <div class="SisCad-input-card">
+                <label class="SisCad-input-label" for="SisCad-input-email">E-mail</label>
+                <input type="email" class="SisCad-input" name="email" required>
+            </div>
+
+            <div class="SisCad-input-card">
+                <label class="SisCad-input-label" for="SisCad-input-number">Número de celular</label>
+                <input type="tel" class="SisCad-input" name="number" required>
+            </div>
+        </div>
+        
+        <button type="submit" id="SisCad-send-button">Enviar</button>
+    </form>
+
+    <div id="SisCad-read-area">
+    </div>
+
+    <div id="SisCad-modal">
+        <div id="SisCad-modal-card">
+            <div id="SisCad-medal-header">
+                <h1 class="SisCad-Title">Informações</h1>
+                <span class="SisCad-actions" id="x">❌</span>
+            </div>
+            <div id="SisCad-medal-info-area">
+                <div class="SisCad-medal-info">
+                    E-mail: PlaceHolder <span class="SisCad-actions edit">🖋️</span>
+                    <div class="SisCad-update-area">
+                        <input type="text" class="SisCad-input" class="SisCad-edit-input">
+                        <button type="button" class="SisCad-confirm-edit-button">Confirmar</button>
+                    </div>
+                </div>
+                <div class="SisCad-medal-info">
+                    Número: PlaceHolder <span class="SisCad-actions edit">🖋️</span>
+                    <div class="SisCad-update-area">
+                        <input type="text" class="SisCad-input" class="SisCad-edit-input">
+                        <button type="button" class="SisCad-confirm-edit-button">Confirmar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

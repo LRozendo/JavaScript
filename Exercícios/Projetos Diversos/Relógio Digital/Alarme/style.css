@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --clock-background-body-color: #384043;
+
+    --clock-link-color: #122334;
+    --clock-background-link-color: #FAB1A0;
+
+    --clock-background-color: #2D3436;
+    --clock-text-color: #FAB1A0;
+
+    --clock-button-background-color: #2D3436;
+    --clock-button-text-color: #FAB1A0;
+
+    --clock-button-background-color-active: #FAB1A0;
+    --clock-button-text-color-active: #2D3436;
+
+    --clock-spin-background-color: #384043;
+    --clock-spin-background-color-active: #FAB1A0;
+}
+
+body {
+    background-color: var(--clock-background-body-color);
+
+    height: 100vh;
+
+    display: flex;
+    flex-flow: column nowrap;
+
+    overflow: hidden;
+}
+
+#clock-navegator {
+    width: 100%;
+    height: 20%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clock-navegator-links {
+    user-select: none;
+
+    color: var(--clock-link-color);
+    background-color: var(--clock-background-link-color);
+
+    text-decoration: none;
+    font-size: 1.3rem;
+
+    padding: 10px;
+    margin: 10px;
+
+    border-radius: 8px;
+
+    position: relative;
+}
+
+/* glowing */
+.clock-navegator-links::after {
+    
+    content: '';
+    width: calc(100% + 7px);
+    height: calc(100% + 7px);
+    
+    background: linear-gradient(45deg, 
+    var(--clock-background-link-color),
+    #34495E, #707B7C, #E17055, 
+    var(--clock-link-color),
+    var(--clock-background-link-color));
+    background-size: 400%;
+    
+    border-radius: 10px;
+    
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+
+    opacity: 0;
+    filter: blur(10px);
+
+    transition: opacity .3s ease-in-out;
+    animation: glowing 20s linear infinite;
+}
+
+@keyframes glowing {
+    0% { background-position: 0 50%; }
+    50% { background-position: 400% 50%; }
+    100% { background-position: 0 50%; }
+}
+
+.clock-navegator-links:hover::after {
+    opacity: 1;
+}
+
+.clock-navegator-links:active {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, .2);
+}
+
+#clock-link-active {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, .5);
+}
+
+#clock-box {
+    width: 100%;
+    height: 80%;
+
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+}
+
+#clock {
+    width: 40%;
+    height: 60%;
+
+    background-color: var(--clock-background-color);
+
+    border-radius: 8px;
+
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clock-char-box {
+    height: 60%;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: space-between;
+    align-items: center;
+
+
+    position: relative;
+    top: 2%;
+}
+
+.clock-spin-up {
+    width: 50px;
+    height: 50px;
+
+    background-color: var(--clock-spin-background-color);
+
+   /* Formato de seta */
+    border-top-right-radius: 100%;
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 500%;
+    border-bottom-left-radius: 100%;
+
+    transform: rotate(45deg);
+
+    position: relative;
+
+    transition: background-color .3s ease-in-out ;
+} 
+
+.clock-spin-down {
+    width: 50px;
+    height: 50px;
+
+    background-color: var(--clock-spin-background-color);
+
+   
+    border-top-right-radius: 100%;
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 500%;
+    border-bottom-left-radius: 100%;
+
+    /* Rotacionar pra baixo */
+    transform: rotate(225deg);
+
+    position: relative;
+
+    transition: background-color .2s ease-in-out ;
+} 
+
+.clock-spin-up:hover {
+    background-color: var(--clock-spin-background-color-active);
+} 
+
+.clock-spin-down:hover {
+    background-color: var(--clock-spin-background-color-active);
+} 
+
+.clock-spin-up:active {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, .5);
+} 
+
+.clock-spin-down:active {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, .5);
+}
+
+.clock-spin-active {
+    background-color: transparent;
+    pointer-events: none;
+}
+
+.clock-text {
+    color: var(--clock-text-color);
+
+    margin: 0 10px;
+
+    font-size: 5rem;
+}
+
+#clock-buttons {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 50px;
+}
+
+.clock-button {
+    margin: 10px;
+    padding: 10px;
+
+    width: 15%;
+    height: 100%;
+
+    background-color: var(--clock-button-background-color);
+    color: var(--clock-button-text-color);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 1.2rem;
+    font-weight: bold;
+    
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+
+    transition: background-color .3s ease-in-out;
+
+    position: relative;
+}
+
+.clock-button:hover {
+    background-color: var(--clock-button-background-color-active);
+    color: var(--clock-button-text-color-active);
+}
+
+/* Sombra interna */
+.clock-button::after {
+    content: '';
+    width: 100%;
+    height: 100%;
+    padding: .5px;
+    
+    border-radius: 8px;
+
+    background-color: transparent;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.clock-button:active::after {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, .5);
+}
+
+/* Ação do cronômetro ativada */
+
+.clock-stopWatch-active {
+    background-color: var(--clock-button-background-color-active);
+    color: var(--clock-button-text-color-active);
+}

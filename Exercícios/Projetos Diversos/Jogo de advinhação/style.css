@@ -1,0 +1,104 @@
+:root {
+    --back-color: #E5E9EC;
+    --btn-color: #1E2A38;
+    --input-color: #0F171E;
+    --action-color: #FF8C42;
+    --text-color: #DEDEDE;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    flex-flow: column;
+
+    background-color: var(--back-color);
+}
+
+#game-title {
+    text-align: center;
+    margin: 16px;
+}
+
+#game-title h3 {
+    padding: 10px;
+    color: rgb(100, 100, 100);
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, .2);
+}
+
+.game-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 20%;
+    min-height: 48px;
+    padding: 10px;
+
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    background-color: var(--btn-color);
+    color: var(--action-color); 
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    border: 1px solid rgba(204, 204, 204, 0.1);
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    user-select: none;
+
+    transition: all .3s ease;
+}
+
+.game-btn:hover {
+    box-shadow: 999px 999px 999px inset rgba(200, 200, 200, 0.1);
+}
+
+.game-btn:active {
+    box-shadow: 999px 999px 999px inset rgba(200, 200, 200, 0.2);
+}
+
+.inative-mode {
+    color: var(--text-color);
+    pointer-events: none;
+}
+
+#guess-form {
+    margin: 32px 0;
+
+    width: 60%;
+
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+}
+
+#guess-input {
+    width: 40%;
+    min-height: 32px;
+    
+    background-color: var(--input-color);
+    color: var(--text-color);
+    
+    outline: none;
+    border: none;
+    border-radius: 8px;
+    
+    font-size: 1.5rem;
+    text-align: end;
+
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+#submit-btn {
+    width: 25%;
+    height: 32px;
+}

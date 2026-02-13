@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Moedas</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <p id="warn">Cotação do dia 24 de janeiro de 2026</p>
+
+    <div id="conversor-box">
+        <div id="conversor-container">
+            <div class="conversor-card">
+                <label>
+                    <p class="conversor-title">Valor</p>
+                    <input type="number" id="conversor-input-value">
+                </label>
+            </div>
+
+            <div class="conversor-card">
+                <p class="conversor-title">Converter de</p>
+                <button type="button" class="conversor-select-button">R$ - Real - BRL</button>
+                <ul class="conversor-selector">
+                    <li class="conversor-coin-type">R$ - Real - BRL</li>
+                    <li class="conversor-coin-type">US$ - Dollar americano - USD</li>
+                    <li class="conversor-coin-type">¥ - Iene - JPY</li>
+                </ul>
+            </div>
+
+            <button type="button" id="conversor-switch-button">Trocar</button>
+
+            <div class="conversor-card">
+                <p class="conversor-title">Para</p>
+                <button type="button" class="conversor-select-button">US$ - Dollar americano - USD</button>
+                <ul class="conversor-selector">
+                    <li class="conversor-coin-type">R$ - Real - BRL</li>
+                    <li class="conversor-coin-type">US$ - Dollar americano - USD </li>
+                    <li class="conversor-coin-type">¥ - Iene - JPY</li>
+                </ul>
+            </div>
+
+            <div class="conversor-card">
+                <button type="button" id="conversor-convert">Converter</button>
+                <div id="conversor-output-value"></div>
+            </div>
+            
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

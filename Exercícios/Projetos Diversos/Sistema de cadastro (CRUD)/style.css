@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+}
+
+:root {
+    --SisCad-body-background-color: #F8FAFC;
+    --SisCad-form-background-color: #FFFFFF;
+    --SisCad-read-area-background-color: #F1F5F9;
+    --SisCad-read-area-scroll-background-color: #64748B;
+    --SisCad-read-background-color: #F8FAFC;
+    --SisCad-medal-card-background-color: #FFFFFF;
+    
+    --SisCad-Title-color: #1E293B;
+    --SisCad-input-label-color: #475569;
+    --SisCad-input-placeholder-color: #94A3B8;
+    --SisCad-input-text-color: #1E293B;
+    --SisCad-read-color: #18202e;
+    --SisCad-medal-card-color: #475569;
+
+
+    --SisCad-input-border-color: #CBD5E1;
+
+    --SisCad-send-button-background-color: #2563EB;
+    --SisCad-send-button-text-color: #FFFFFF;
+
+}
+
+#SisCad-body {
+    width: 100vw;
+    height: 100vh;
+    
+    background-color: var(--SisCad-body-background-color);
+
+    /* Como não pretendo deixar o projeto responsivo, abandonarei o scroll da página. */
+    overflow: hidden;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+}
+
+#SisCad-form {
+    width: 30%;
+    height: 60%;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    background-color: var(--SisCad-form-background-color);
+
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: start;
+    align-items: center;
+}
+
+#SisCad-input-area {
+    width: 100%;
+}
+
+.SisCad-Title {
+    color: var(--SisCad-Title-color);
+
+    font-size: 2.5rem;
+}
+
+.SisCad-input-label {
+    color: var(--SisCad-input-label-color);
+    font-size: 1rem;
+
+    padding-bottom: 1%;
+
+    display: block;
+}
+
+.SisCad-input-card {
+    width: inherit;
+
+    margin: 5% 0;
+}
+
+.SisCad-input {
+    width: inherit;
+    height: 48px;
+
+    outline: none;
+    padding: 5px 5px 5px 10px;
+
+    border: 2px solid var(--SisCad-input-border-color);
+    border-radius: 8px;
+
+    color: var(--SisCad-input-text-color);
+    font-size: 1.1rem;
+}
+
+/* Botão de submit */
+#SisCad-send-button {
+    width: 80%;
+    height: 64px;
+
+    background-color: var(--SisCad-send-button-background-color);
+
+    border: none;
+    border-radius: 8px;
+
+    color: var(--SisCad-send-button-text-color);
+    font-size: 1.1rem;
+}
+
+#SisCad-send-button:hover {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, 0.2);
+}
+
+#SisCad-send-button:active {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, 0.3);
+}
+
+/* Área de leitura dos dados */
+#SisCad-read-area {
+    width: 30%;
+    max-height: 20%;
+
+    margin-top: 10vh;
+    padding: 10px;
+
+    border-radius: 8px;
+
+    background-color: var(--SisCad-read-area-background-color);
+
+    box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.1);
+
+    /* No caso de diversos cadastros, vou colocar um scroll. */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Card de leitura de cadastros */
+.SisCad-read {
+    user-select: none;
+
+    width: auto;
+    height: auto;
+
+    background-color: var(--SisCad-read-background-color);
+    color: var(--SisCad-read-color);
+
+    padding: 10px;
+    margin: 3%;
+
+    display: flex;
+    align-items: center;
+
+    border: 2px solid black;
+    border-radius: 8px;
+
+    position: relative;
+}
+
+.SisCad-read:hover:not(:has(#delete:hover)) {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, 0.2);
+}
+
+.SisCad-read:active:not(:has(#delete:hover)) {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, 0.3);
+}
+
+/* Opção de edição */
+#delete {
+    top: 50%;
+
+    transform: translate(-10%, -50%);
+}
+
+#delete:hover {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, 0.2);
+}
+
+#delete:active {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, 0.3);
+}
+
+/* Medal das informações */
+
+#SisCad-modal {
+    display: none;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.5);
+    
+    position: fixed;
+}
+
+#SisCad-modal-card {
+    width: 35%;
+    height: 60%;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    background-color: var(--SisCad-medal-card-background-color);
+
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: start;
+    align-items: center;
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+#SisCad-medal-header {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+.SisCad-actions {
+    user-select: none;
+
+    padding: 5px;
+
+    border-radius: 50%;
+
+
+    position: absolute;
+
+    right: 0;
+    top: 0;
+}
+
+.SisCad-actions:hover {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, 0.1);
+}
+
+.SisCad-actions:active {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, 0.2);
+}
+
+#SisCad-medal-info-area {
+    width: 100%;
+}
+
+.SisCad-medal-info {
+    margin: 15px;
+
+    color: var(--SisCad-medal-card-color);
+
+    font-size: 1.5rem;
+    font-weight: bold;
+
+    position: relative;
+}
+
+/* Area para update */
+
+.SisCad-update-area {
+    display: none;
+
+    margin-top: 32px;
+}
+
+.SisCad-confirm-edit-button {
+    height: 48px;
+
+    margin-left: 10px;
+    padding: 10px;
+
+    background-color: var(--SisCad-send-button-background-color);
+
+    border: none;
+    border-radius: 8px;
+
+    color: var(--SisCad-send-button-text-color);
+    font-size: 1rem;
+}
+
+.SisCad-confirm-edit-button:hover {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, 0.2);
+}
+
+.SisCad-confirm-edit-button:active {
+    box-shadow: 999px 999px inset rgba(0, 0, 0, 0.3);
+}

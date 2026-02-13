@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relógio Digital - Alarme</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav id="clock-navegator">
+        <a href="../Relógio/index.html" class="clock-navegator-links">Relógio</a>
+        <a href="../Cronômetro/index.html" class="clock-navegator-links">Cronômetro</a>
+        <a href="./index.html" class="clock-navegator-links" id="clock-link-active">Alarme</a> 
+    </nav>
+
+    <main id="clock-box">
+        <div id="clock">
+            <div class="clock-char-box">
+                <div class="clock-spin-up clock-spin-minutes"></div>
+                <p class="clock-text">0</p>
+                <div class="clock-spin-down clock-spin-minutes"></div>
+            </div>
+
+            <p class="clock-text" style="user-select: none; pointer-events: none;">:</p>
+            
+            <div class="clock-char-box">
+                <div class="clock-spin-up clock-spin-seconds""></div>
+                <p class="clock-text">00</p>
+                <div class="clock-spin-down clock-spin-seconds""></div>
+            </div>
+        </div>
+        <div id="clock-buttons">
+            <button type="button" class="clock-button" id="reset">Resetar</button>
+            <button type="button" class="clock-button" id="start">Iniciar</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

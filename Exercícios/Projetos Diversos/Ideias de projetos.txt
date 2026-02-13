@@ -1,0 +1,174 @@
+🟢 1. Gerador de Senhas Simples
+
+Treina:
+
+Strings
+
+Condicionais
+
+Loops
+
+Manipulação do DOM
+
+Descrição:
+O usuário escolhe o tamanho da senha e você gera automaticamente usando caracteres aleatórios.
+
+🟢 2. Lista de Tarefas (To-Do List)
+
+Treina:
+
+DOM (createElement, appendChild, remove)
+
+Eventos (click, input)
+
+Arrays
+
+Condicionais
+
+Extras opcionais:
+
+Salvar no localStorage
+
+Marcar tarefa como concluída
+
+🟢 3. Calculadora
+
+Treina:
+
+Funções
+
+Eventos
+
+Operadores matemáticos
+
+Tratamento de erros básicos
+
+Extras opcionais:
+
+Teclado físico funcionando
+
+Histórico de contas
+
+🟡 Projetos nível intermediário
+🟡 4. Jogo de Adivinhação
+
+Treina:
+
+Math.random
+
+Loops
+
+Condicionais
+
+DOM para exibir mensagens
+
+Ideia:
+Gerar um número aleatório de 1 a 100 e o usuário tenta adivinhar com dicas como “maior” ou “menor”.
+
+🟡 5. Conversor de Moedas
+
+Treina:
+
+Objetos
+
+Manipulação numérica
+
+DOM
+
+Condicionais
+
+Extras opcionais:
+
+Selecionar moedas em <select>
+
+Usar API real (quando estiver mais avançado)
+
+🟡 6. Relógio Digital + Cronômetro + Timer
+
+Treina:
+
+Date()
+
+setInterval
+
+Eventos
+
+Atualização constante no DOM
+
+Extras opcionais:
+
+Interface minimalista
+
+Som quando o timer acaba
+
+🔵 Projetos nível avançado (sem APIs)
+🔵 7. Quiz Interativo
+
+Treina:
+
+Arrays de objetos
+
+Funções mais organizadas
+
+DOM dinâmico
+
+Controle de estado
+
+Estrutura:
+
+Pergunta
+
+Alternativas
+
+Correção
+
+Resultado final
+
+🔵 8. Galeria de Imagens com Modal
+
+Treina:
+
+DOM avançado
+
+Eventos (clique, fechar modal, overlay)
+
+CSS + JS para animações simples
+
+Extras opcionais:
+
+Efeito de zoom
+
+Navegar com setas esquerda/direita
+
+🔵 9. Mini-Sistema de Cadastro (localStorage)
+
+Treina:
+
+CRUD (Create, Read, Update, Delete)
+
+Objetos
+
+Arrays
+
+localStorage
+
+DOM
+
+Ideia:
+Um sistema de cadastro de contatos com nome, email e telefone.
+
+🔥 Projetos bem desafiadores (mas sem sair dos fundamentos)
+🔥 10. Recriando Layout de Notícias (como a CNN)
+
+Treina:
+
+HTML semântico
+
+Flexbox / Grid
+
+DOM para carregar cards
+
+Arrays de objetos (lista de notícias)
+
+Dica:
+Comece estático, depois preencha os cards via JavaScript para treinar loops e organização do código.

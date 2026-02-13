@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de tarefas</title>
+
+    <style>
+        #todo-textarea {
+            display: block;
+            outline: none;
+            margin: 10px auto;
+            width: 80%;
+            min-height: 100px;
+            resize: none;
+
+            font-size: 1rem;
+            letter-spacing: 1px;
+            padding: 10px;
+            line-height: 1.5;
+            border-radius: 5px;
+            border: 1px solid rgba(204, 204, 204, 0.1);
+            box-shadow: -1px 1px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #btn-add-task {
+            display: block;
+            margin: 20px auto;
+
+            width: 30%;
+            min-height: 32px;
+
+            padding: 10px;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.1);
+            background-color: #dedede;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            border-radius: 8px;
+            border: 1px solid rgba(204, 204, 204, 0.1);
+            box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.1);
+
+            transition: all .3s ease;
+        }
+
+        #btn-add-task:hover {
+            box-shadow: 999px 999px 999px inset rgba(0, 0, 0, 0.1);
+        }
+
+        #btn-add-task:active {
+            box-shadow: 999px 999px 999px inset rgba(0, 0, 0, 0.2);
+        }
+
+        #todo-list-display {
+            width: 80%;
+            margin: 10px auto;
+
+            border: 2px dashed black;
+            border-radius: 8px;
+            box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .task-item {
+            margin: 18px;
+        }
+
+        .btn-delete {
+            background-color: white;
+            padding: 4px;
+            border: none;
+            border-radius: 999px;
+
+            margin-left: 5px;
+        }
+
+        .btn-delete:hover {
+            box-shadow: 999px 999px 999px inset rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-delete:active {
+            box-shadow: 999px 999px 999px inset rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <h2>Lista de tarefas</h2>
+    <div id="todo-input-container">
+        <textarea name="text" id="todo-textarea"></textarea>
+        <button type="button" id="btn-add-task">Enviar</button>
+    </div>
+
+    <div id="todo-list-display">
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
