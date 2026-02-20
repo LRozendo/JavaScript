@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Closures, Imutabilidade e Destructuring</title>
+
+    <style>
+        input {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <p>Link para os <a href="Exercícios.html">Exercícios</a> e para os de <a href="Map, Filter, Reduce.html">Map, Filter e Reduce</a>.</p>
+    <hr>
+    <h1>Bloco I - Closure</h1>
+    <p>
+        <input type="button" value="Exercício 1º" onclick="one()">
+        <input type="button" value="Exercício 2º" onclick="two()">
+        <input type="button" value="Exercício 3º" onclick="three()">
+    </p>
+
+    <h1>Bloco II - Imutabilidade</h1>
+    <p>
+        <input type="button" value="Exercício 4º" onclick="four()">
+        <input type="button" value="Exercício 5º" onclick="five()">
+        <input type="button" value="Exercício 6º" onclick="six()">
+    </p>
+
+    <h1>Bloco III - Destructuring</h1>
+    <p>
+        <input type="button" value="Exercício 7º" onclick="seven()">
+        <input type="button" value="Exercício 8º" onclick="eight()">
+        <input type="button" value="Exercício 9º" onclick="nine()">
+    </p>
+
+    <h1>Bloco IV - Combinação</h1>
+    <p>
+        <input type="button" value="Exercício 10º" onclick="ten()">
+    </p>
+
+    <script>
+        /* BLOCO I - Closure
+            1º Exercício: Contador com Reset
+
+            Crie uma função: function criarContador() { }
+            Ele Deve funcionar assim:
+
+            const contador = criarContador()
+
+            contador.incrementar() // 1
+            contador.incrementar() // 2
+            contador.resetar()
+            contador.incrementar() // 1
+            Regras: O valor não pode ser acessível diretamente; Cada contador deve ter seu próprio estado.
+
+            2º Exercício: Sistema de Tentativas
+
+            Crie: function criarTentativas(max) {}
+
+            Uso: 
+            const tentar = criarTentativas(3)
+
+            tentar() // "Tentativa 1"
+            tentar() // "Tentativa 2"
+            tentar() // "Tentativa 3"
+            tentar() // "Limite atingido"
+
+            Regras: Depois que atingir o limite, nunca mais incrementa; O contador deve ficar protegido (closure real).
+
+            3º Exercício: Cache Simples
+
+            Crie uma função que memorize resultados: function criarMultiplicador() { }
+
+            Uso: 
+            const multiplicar = criarMultiplicador()
+
+            multiplicar(2, 3) // calcula
+            multiplicar(2, 3) // retorna do cache
+
+            Regras: Se os mesmos números forem passados novamente, não recalcular; Use um objeto interno para armazenar resultados; Esse objeto deve estar protegido via closure.
+        */
+
+        /* Para que funcione na dinâmica que estou fazendo, vou ter que adaptar */
+        const criarContador = () => {
+            let n = 0 // De toda forma, meu objetivo é que "n" não seja acessado pelo escopo global.
+            return { incrementar: () => ++n, resetar: () => {n = 0; return n} }
+        }
+
+        const contador = criarContador()
+
+        const one = () => {
+            let p = prompt("Este é o contador. Agora, o que quer fazer? Para incrementar o valor, digite 'i'. Para resetar 'r'.")
+            if (!p) { return }
+            // Caso p seja nada haver
+            if (p.trim() !== "i" && p.trim() !== "r") { alert("Coloque um valor váldio!"); return }
+            // Incrementar
+            if (p.trim() === "i") { alert(`Valor incrementado! V: ${contador.incrementar()}`) }
+            // Resetar
+            if (p.trim() === "r") { alert(`Valor resetado! V: ${contador.resetar()}`) }
+        }
+
+        /* Segundo exercício */
+        const criarTentativa = () => {
+            let t = 0
+            return () => { return t >= 5 ? "Limite de tentativas atingido." : ++t }
+        }
+
+        const tentar = criarTentativa()
+
+        const two = () => {
+            let tentativa = tentar()
+            if (isNaN(tentativa)) { alert(tentativa); return }
+
+            alert(`Tentativa ${tentativa}`)
+        }
+
+        /* Terceiro exercício */
+        const criarMultiplicador = () => {
+            let cache = {}
+            return (valores) => {
+                let numeros = [...valores]
+
+                let resultado = numeros.reduce( (n, acum) => n * acum, 1)
+                // Verificação no cache
+                let chaves = Object.keys(cache)
+                let chave = String(numeros)
+                
+                if (chaves.includes(chave)) { // Se tiver, retorna do cache
+                    console.log("Retornou apartir do cache")
+                    return cache[chave]
+                }
+
+                // Se não estiver, adiciona ao cache e retorna o resultado
+                cache[chave] = resultado
+                console.log(cache)
+                console.log("Adicionou ao cache")
+                return resultado
+            }
+        }
+
+        const multiplicar = criarMultiplicador()
+
+        const three = () => {
+            const p = prompt("insira valores para multiplica-los. Ex: 2, 5, 9") 
+            if (!p) {alert("Insira um valor."); return}
+
+            let valores = p.trim().split(",").map(e => Number(e.trim()))
+            for (const element of valores) { if(isNaN(element)) { alert("Valor inválido. Adicione apenas números."); return } }
+
+            alert(`Resultado: ${multiplicar(valores)}`)
+        }
+
+        /* BLOCO II - Imutabilidade
+            1º Exercício: Atualizar Propriedade
+            Dado: const usuario = { nome: "Lucas", idade: 16 }
+
+            Crie: function atualizarIdade(user, novaIdade) {}
+
+            Regras: Não pode alterar o objeto original. Deve retornar um novo objeto.
+
+
+            2º Exercício: Remover Item de Array
+            Dado: const lista = ["A", "B", "C", "D"]
+
+            Crie: function removerItem(array, item) {}
+
+            Regras: Não usar splice; Não alterar o array original; Retornar novo array sem o item
+
+            3º Exercício: Atualizar Item de Lista de Objetos
+            Dado: 
+            const produtos = [
+            { id: 1, nome: "Notebook", preco: 3000 },
+            { id: 2, nome: "Mouse", preco: 100 }
+            ]
+
+            Crie: function atualizarPreco(lista, id, novoPreco) {}
+
+            Regas: Não mutar o array; Não mutar o objeto interno; Retornar nova lista com apenas o item alterado
+        */
+
+        // 4º Exercício
+        let usuario = {nome: "Lucas", idade: 16}
+
+        const atualizarIdade = (user, newAge) => ({...user, idade: newAge})
+
+        const four = () => {
+            const p = prompt(`Temos o usuario ${usuario.nome} de ${usuario.idade}. Digite sua nova idade:`)
+            if (!p) {alert("Insira um valor."); return}
+
+            let newAge = Number(p.trim())
+            if (isNaN(newAge)) { alert("Insira um número.") }
+
+            let usuarioNewAge = atualizarIdade(usuario, newAge)
+
+            alert(`Agora o usuário ${usuarioNewAge.nome} tem ${usuarioNewAge.idade} anos.`)
+            console.log(usuario)
+        }
+
+        //5º Exercício
+        const lista = ["A", "B", "C", "D"]
+
+        const removerItem = (array, item) => array.filter(e => e !== item)
+
+        const five = () => {
+            const p = prompt(`Na lista ["A", "B", "C", "D"], escolha qual elemento tirar.`)
+            if (!p) {alert("Insira um valor."); return}
+
+            let item = p.trim().toUpperCase()
+            if (item.length > 1 || !lista.includes(item)) { alert("Insira apenas um desses valores: A; B; C; D."); return}
+
+            let novaLista = removerItem(lista, item)
+
+            alert(`Está é a sua nova lista ${novaLista}`)
+            console.log(lista)
+        }
+
+        //6º Exercício
+        const produtos = 
+        [
+            { id: 1, nome: "Notebook", preco: 3000 },
+            { id: 2, nome: "Mouse", preco: 100 }
+        ]
+
+        const atualizarPreco = (array, id, novoPreco) => {
+            let novaLista = array.map(produto => ({...produto})) // Novo array com novos objetos
+            console.log(novaLista)
+
+            for (const element of novaLista) { if (element.id === id) { element.preco = novoPreco } }
+
+            return novaLista
+        }
+
+        const six = () => {
+            const p = prompt(`Dado a lista de produtos:
+                - id: 1, nome: "Notebook", preço: 3000
+                - id: 2, nome: "Mouse", preço: 100
+
+A partir de seu id, mude o preço de um item. Ex: 1, 2800.
+    Digite aqui:
+            `)
+            if (!p) {alert("Insira um valor."); return}
+
+            let item = p.trim().split(",").map(e => Number(e.trim()))
+            if (item.length > 2) { alert("Insira apenas dois números."); return }
+            for (const element of item) { if(isNaN(element)) { alert("Valor inválido, insira apenas números.");  return } }
+            if (item[0] > 2) { alert("Insira um id válido. 1 ou 2.") }
+
+            let novaLista = atualizarPreco(produtos, item[0], item[1])
+
+            alert(`Essa é a nova lista: 
+            - ${JSON.stringify(novaLista[0])}
+            - ${JSON.stringify(novaLista[1])}
+            `)
+            console.log(produtos)
+        }
+
+        /* BLOCO III - Destructuring
+            1º Exercício - Destructuring em Parâmetro
+            Crie: function exibirProduto(produto) { }
+
+            Recebe:
+            {
+            nome: "Teclado",
+            preco: 200,
+            categoria: "Periférico"
+            }
+
+            Saída esperada: "Teclado custa R$200 e pertence à categoria Periférico"
+
+            2º Exercício - Destructuring com Valor Padrão
+            Crie: function criarPerfil(usuario) {}
+
+            Entrada:
+            {
+            nome: "Lucas"
+            }
+
+            Saída: "Lucas | Plano: gratuito"
+
+            3º Exercício - Destructuring com Arrays
+            Dado: const numeros = [10, 20, 30, 40]
+
+            Crie uma função que: Pegue o primeiro número, Pegue o terceiro número, Ignore os outros e Retorne a soma deles Usando destructuring.
+        */
+        
+        // 7º Exercício
+        const exibirProduto = ({nome, preco, categoria}) => `${nome} custa R$${preco} e pertence à categoria ${categoria}`
+ 
+        const produto = {
+            nome: "Teclado",
+            preco: 200,
+            categoria: "Periférico"
+        }
+
+        const seven = () => { alert(exibirProduto(produto)) }
+
+        // 8º Exercício
+        const criarPerfil = ({nome, plano = "gratuito"}) => `${nome} | Plano: ${plano}`        
+
+        const eight = () => { alert(criarPerfil({nome: "Lucas"}))}
+
+        //9º Exercício
+        const numeros = [10, 20, 30, 40]
+
+        const somaPrimeiroTerceiro = ([primeiro, ,terceiro]) => {let numeros = [primeiro, terceiro]; let soma = numeros.reduce((sum, acum) => sum + acum, 0); return soma}
+
+        const nine = () => {alert(`A soma do primeiro e terceiro número da lista: [${numeros}], é ${somaPrimeiroTerceiro(numeros)}`)}
+
+
+        /* DESAFIO FINAL - Combinando TUDO
+            Crie: function criarCarrinho() { }
+
+            Ele deve: Manter uma lista interna de produtos (closure), Permitir adicionar produtos, Permitir remover por id, Permitir listar total, NÃO pode mutar a lista diretamente (imutabilidade), Use destructuring ao manipular objetos.
+
+            Uso esperado:
+            const carrinho = criarCarrinho()
+
+            carrinho.adicionar({ id: 1, nome: "Notebook", preco: 3000 })
+            carrinho.adicionar({ id: 2, nome: "Mouse", preco: 100 })
+
+            carrinho.remover(2)
+
+            console.log(carrinho.total()) // 3000
+
+            Regras importantes: A lista deve estar protegida por closure. Toda atualização deve criar novo array interno. Use destructuring ao acessar propriedades.
+        */
+
+       
+       const criarCarrinho = () => {
+            let carrinho = {
+                produtos: [{ id: 1, nome: "Notebook", preco: 3000 }, { id: 2, nome: "Mouse", preco: 100 }],
+
+                adicionar(produto) {
+                const {id} = produto
+                let produtos = [...this.produtos]
+                const found = produtos.some( p => p.id === id)
+
+                if (!found) { produtos =  [...produtos, produto] }
+
+                this.produtos = produtos
+                },
+
+                remover(id) {
+                    let produtos = [...this.produtos]
+                    produtos = produtos.filter( p => p.id !== id)
+
+                    this.produtos = produtos
+                },
+
+                total() {
+                    return this.produtos.reduce( (acum, p) => acum + p.preco,0)
+                }
+            }
+
+            return carrinho
+        }
+
+        const ten = () => {
+            const carrinho = criarCarrinho()
+
+            const [{...notebook}, {...mouse}] = carrinho.produtos
+
+            const adicionarProduto = () => {
+                const p = prompt(`Coloque um nome e um preco do seu produto divididos por vírgulas. Ex: Garrafa, 30.`)
+                if (!p.trim()) { alert("Insira algum valor."); return}
+
+                let prd = p.trim().split(",").map( p => isNaN(Number(p.trim())) ? [p[0].toUpperCase(),[...p].splice(1, (p.length - 1)).map( l => l.toLowerCase() )].join().split(",").join("") : Number(p.trim())) // Sei que tá uma gambiarra do caramba kkkk, mas o importante é que funciona e trata os dados transformando em [nome: String, preco: number]
+
+                const criarProduto = ([nome, preco]) => { return {id: (carrinho.produtos.length + 1), nome: nome, preco: preco } }
+
+                prd = criarProduto([...prd])
+
+                console.log(prd)
+                carrinho.adicionar(prd)
+                console.log(carrinho.produtos)
+
+                const novoProduto = carrinho.produtos.find( p => p.id === prd.id)
+                console.log(novoProduto);
+
+                alert(`Produto adicionado! Agora o carrinho está com esses produtos: ${notebook.nome} | R$${notebook.preco}; ${mouse.nome} | R$${mouse.preco}; ${novoProduto.nome} | R$${novoProduto.preco}`)
+
+                 location.reload()// Sinceramente, é só pra poupar esforço. Já que toda fez que fizer um produto novo, eu teria que fazer uma mensagem que mostrasse os produtos antigos junto com o novo.
+            }
+
+            const removerProduto = () => {
+                const p = prompt(`Coloque o id do produto. Ex: 1; 2.`)
+                if (!p.trim()) { alert("Insira algum valor."); return}
+
+                const id = Number(p.trim())
+                if (isNaN(id)) { alert("Aceita-se apenas números.")}
+                if (id > carrinho.produtos.length || id < 1) { alert(`Como existem apenas ${carrinho.produtos.length} produtos, digite um id de 1 a ${carrinho.produtos.length}`); return }
+
+                carrinho.remover(id)
+                console.log(carrinho.produtos)
+                alert(`Produto removido! Agora temos apenas: ${carrinho.produtos[0].nome} | R$${carrinho.produtos[0].preco}`)
+            }
+
+            const p = prompt(`Seu carrinho de compras tem esses produtos: ${notebook.nome} | R$${notebook.preco}; ${mouse.nome} | R$${mouse.preco}. Dejesa adicionar ou remover algum produto?`)
+
+            if (!p.trim()) { alert("Insira algum valor."); return}
+            if (p.trim().toUpperCase() !== "ADICIONAR" && p.trim().toUpperCase() !== "REMOVER") { alert("Aceitamos apenas os valores 'adicionar' ou 'remover'."); return}
+
+            p.trim().toUpperCase() === "ADICIONAR" ? adicionarProduto() : removerProduto()
+        }
+    </script>
+</body>
+</html>
