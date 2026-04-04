@@ -21,7 +21,7 @@ class Carro { // Neste ponto, com a classe, você está criando um molde para ob
 
 let carro1 = new Carro("Fiat", "Uno", 2000); //Agora, você tá criando um objeto carro1, que vai ser um carro da marca Fiat, modelo Uno e ano 2000. O "new" ele é um operador que cria um novo objeto (instância) a partir de uma função construtora ou uma classe.
 
-console.log(carro1.detalhes);
+console.log(carro1.detalhes());
 Carro.dirigir();//Como o método "dirigir" é estatico, ele deve ser chamado diretamente da classe, e não de um objeto. Por conta disso, você não consegue tirar dados de um objeto, já que ele não foi instânciado.
 
 

@@ -47,7 +47,7 @@ carro.completo()// Resultado: A marca é Honda. O modelo é Civic. O ano é 2006
 
 // NOTAÇÃO PONTO
 
-/* Acima, você acessou as propriedades de objetos e métodos usando notação de ponto. O objeto nome (pessoa e carro) atua como namespace (espaço de nomes) — ele deve ser digitado primeiro para que você acesse qualquer valor encapsulada dentro do objeto. Depois você escreve um ponto, então o item que quer acessar — isso pode ser o nome de uma simples propriedade, um item de um array ou a chamada para um dos métodos do objeto */
+/* Acima, você acessou as propriedades de objetos usando notação de ponto. O objeto nome (pessoa e carro) atua como namespace (espaço de nomes) — ele deve ser digitado primeiro para que você acesse qualquer valor encapsulada dentro do objeto. Depois você escreve um ponto, então o item que quer acessar — isso pode ser o nome de uma simples propriedade, um item de um array ou a chamada para um dos métodos do objeto */
 
 //EXEMPLO: 
 

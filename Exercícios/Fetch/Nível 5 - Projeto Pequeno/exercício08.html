@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 8 - Mini Sistema de Usuário</title>
+    <!-- 
+    Nível 5 — Projeto pequeno
+    🚀 Projeto: Mini Sistema de Usuário
+
+    Fluxo:
+    - Input de ID
+    - Botão "Buscar"
+    - Buscar usuário
+    - Buscar posts dele
+    Renderizar:
+    - Nome
+    - Email
+    - Lista de títulos dos posts
+
+    Extras avançados:
+
+    Desabilitar botão enquanto carrega
+    Cancelar requisição com AbortController
+    Cache simples (guardar resposta em objeto)
+    -->
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <input type="text" id="ID_Input">
+        <button type="button" id="ID_Button">Buscar</button>
+        <button type="button" id="ID_Abort">Abortar</button>
+    </div>
+
+    <script>
+        /* Seletores */
+        // Input
+        const ID_Input = document.querySelector('#ID_Input')
+        // Button
+        const ID_Button = document.querySelector('#ID_Button')
+        // Abort
+        const ID_Abort = document.querySelector("#ID_Abort")
+
+        // Cache e Abort
+        const cache = []
+        let controller = null
+        let signal = null
+
+        /* Funções */
+        const buscarUsuario = async (id, signal) => {
+            try {
+                const res = await fetch('https://jsonplaceholder.typicode.com/users', {signal})
+                const data = await res.json()
+    
+                const userData = data.filter(user => id === user.id)
+                const [{ name, email }] = userData
+    
+                return {name, email}
+            }
+
+            catch(e) { throw e }
+        }
+
+        const buscarPosts = async (id, signal) => {
+            try {
+                const res = await fetch('https://jsonplaceholder.typicode.com/posts', {signal})
+                const data = await res.json()
+    
+                const userPosts = data.filter( post => post.userId === id)
+                const tilePost = userPosts.map( userPost => userPost.title)
+    
+                return tilePost
+            }
+
+            catch(e) { throw e }
+        }
+
+        const onCLick = async () => {
+            if (controller) {controller.abort()} // Se tiver outro, cancela
+
+            try {
+                // abortController
+                controller = new AbortController()
+                signal = controller.signal
+
+                const id = Number(ID_Input.value.trim())
+                if (!ID_Input.value.trim()) { throw new Error("Valor inválido") }
+
+                if (!cache.some(data => data.id === id)) {
+                    const nameEmail_Data = await buscarUsuario(id, signal)
+                    const titlePost = await buscarPosts(id, signal)
+
+                    if (signal.aborted) {throw new Error("Sinal Abortado")}
+                    
+                    cache.push({ id: id,nome: nameEmail_Data.name, email: nameEmail_Data.email, titulos: titlePost })
+                    console.log("Adicionado ao cache")
+                }
+                
+                if (signal.aborted) {throw new Error("Sinal Abortado")}
+
+                const index = cache.findIndex(data => data.id === id)
+
+                const data = cache[index]
+
+                // Renderizar respostas no console
+                console.log(`nome: ${data.nome}, email: ${data.email}`)
+                console.table(data.titulos)
+                console.log(cache)
+            }
+
+            catch(e) { console.log(e.message) }
+
+            finally { // Pra apagar no final
+                controller = null
+                signal = null
+            }
+        }
+
+        /* Eventos */
+        ID_Button.addEventListener('click', onCLick)
+        ID_Abort.addEventListener('click', () => { if(signal) {controller.abort()} else {console.log("sinal inexistente")} })
+    </script>
+</body>
+</html>

@@ -1,24 +1,3 @@
-/* 
-
-6. Projeto de Desafio: Sistema de Livros e Biblioteca
-Crie um sistema para gerenciar livros em uma biblioteca:
-
-Classe Livro:
-
-Atributos: titulo, autor, ano
-Método detalhes(): Exibe as informações do livro.
-Classe Biblioteca:
-
-Atributos: nome, livros (um array de objetos Livro)
-Métodos:
-adicionarLivro(livro): Adiciona um novo livro à coleção.
-mostrarLivros(): Exibe todos os livros na biblioteca.
-Tarefa:
-
-Crie uma biblioteca, adicione livros e liste todos os livros. */
-
-
-
 /* 1. Exercício de Nível Básico: Criando uma Classe de Pessoa
 Crie uma classe chamada Pessoa com os seguintes atributos:
 

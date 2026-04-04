@@ -70,5 +70,3 @@ const fb = new Promise((resolve) => {
 })
 
 Promise.all([yt, fb]).then((result) => {console.log(result);})// o método "Promise.all(promises, função a ser executada em todas)" executa uma função em todas as as promises colocadas como primeiro argumento. É importante dizer que a função só vai ser executada quando todas as promises estiverem prontas. Tipo, no caso acima ela vai esperar 2,5s pra executar.
-
-                           let a = 1;
